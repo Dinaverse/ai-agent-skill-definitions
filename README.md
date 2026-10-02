@@ -1,6 +1,6 @@
-# 🤖 Sovereign AI Skills & Agents
+# AI Agent Skill Definitions
 
-> *Custom skill definitions and integration tools extending local AI agents within the sovereign lab enabling autonomous security operations, infrastructure monitoring, and predictive maintenance.*
+> Skill definitions and integration tools for local AI agents (Gemini CLI, Ollama-backed) used in the lab.
 
 This repository defines custom skills and integration bridges used by local AI agents (Gemini CLI, Ollama-backed agents) to interact with the lab's infrastructure. Skills encode domain-specific expertise and operational procedures that enable agents to reason, decide, and act autonomously across the lab ecosystem.
 
