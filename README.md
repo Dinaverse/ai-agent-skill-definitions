@@ -330,3 +330,7 @@ class MySkill(Skill):
 ---
 
 *Skills that run locally. AI sovereignty in practice.*
+
+## License
+
+See [LICENSING.md](LICENSING.md) for file-level licensing scope.
