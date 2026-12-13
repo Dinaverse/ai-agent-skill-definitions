@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install declared runtime dependencies
+        run: python -m pip install -r requirements.txt
+
       - name: Validate Python syntax without importing project modules
         run: |
           python - <<'PY'

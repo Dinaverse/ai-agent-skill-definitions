@@ -334,3 +334,14 @@ class MySkill(Skill):
 ## License
 
 See [LICENSING.md](LICENSING.md) for file-level licensing scope.
+
+
+---
+
+## Repository governance and audit requirements
+
+This repository adopts the [GitHub Project Standard](https://github.com/Dinaverse/GitHub-Project-Standard) with repository-specific constraints in `AGENTS.md`. Every audit must include six specialist roles; the Bug Hunter is mandatory. Procedures, evidence requirements, safe test boundaries and the initial audit baseline are documented under `agents/`, `workflows/`, `policies/` and `docs/AUDIT-BASELINE.md`.
+
+**Security boundary:** the executable allowlist in `native_security_tools_function.py` is not a target-authorization mechanism. The calling agent/UI and deployment must enforce user authorization and explicitly permitted target scope. The repository does not currently prove those deployment controls. Do not run security tools against public or third-party targets.
+
+**Documentation status:** some integration, deployment, package, sample and metrics references in this README are not present in the tracked repository tree. Treat them as architecture/examples until their implementation or external deployment location is verified. See `README-AUDIT-NOTES.md`.

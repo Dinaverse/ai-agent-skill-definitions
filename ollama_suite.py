@@ -4,6 +4,7 @@ import requests
 import sys
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
+OLLAMA_TIMEOUT_SECONDS = 30
 
 def query_mistral(prompt):
     try:
@@ -11,7 +12,8 @@ def query_mistral(prompt):
             "model": "mistral",
             "prompt": prompt,
             "stream": False
-        })
+        }, timeout=OLLAMA_TIMEOUT_SECONDS)
+        response.raise_for_status()
         return response.json().get("response", "")
     except Exception as e:
         return f"Error connecting to Ollama: {e}"
