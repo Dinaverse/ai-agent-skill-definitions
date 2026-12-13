@@ -1,0 +1,47 @@
+name: Safe Python CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python-version }} — static checks and mocked tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Validate Python syntax without importing project modules
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+
+          files = [
+              Path("native_security_tools_function.py"),
+              Path("ollama_suite.py"),
+              Path("tests/test_native_security_tools_function.py"),
+          ]
+          for path in files:
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+              print(f"OK: {path}")
+          PY
+
+      - name: Run unit tests (security-tool subprocess calls are mocked)
+        run: python -m unittest discover -s tests -v
