@@ -40,6 +40,8 @@ jobs:
               Path("native_security_tools_function.py"),
               Path("ollama_suite.py"),
               Path("tests/test_native_security_tools_function.py"),
+              Path("tests/test_ollama_suite.py"),
+              Path("tests/test_audit_contract.py"),
           ]
           for path in files:
               ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
